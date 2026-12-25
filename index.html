@@ -7,10 +7,42 @@
 <title>Khan Bhai Typing Master</title>
 <style>
 :root{--bg:#071426;--panel:#10223c;--panel2:#0b1a30;--line:#203a5d;--cyan:#08b9ee;--text:#eaf4ff;--muted:#91a8c2;--green:#38d996;--red:#ff647c}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#102a4b 0,#071426 55%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
-.wrap{max-width:1120px;margin:auto;padding:28px 18px 50px}.hero{text-align:center;margin:4px 0 25px}.brand{font-size:13px;color:#8fb3d8;letter-spacing:.18em;text-transform:uppercase}.hero h1{font-size:clamp(27px,5vw,46px);margin:8px 0;background:linear-gradient(90deg,#fff,#0bc6f4);color:transparent;background-clip:text}.hero p{color:var(--muted);margin:0}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px}.panel{background:linear-gradient(145deg,#102440,#0b1a30);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 15px 45px #0004}.panel h2{font-size:17px;margin:0 0 14px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}.btn,.tab{border:1px solid #294565;background:#142b49;color:#dcecff;border-radius:10px;padding:9px 13px;font:inherit;cursor:pointer}.tab.active,.primary{background:linear-gradient(135deg,#00b9ee,#087fe0);border-color:transparent;color:white}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.stat{background:#07182d;border:1px solid #1d3859;border-radius:12px;padding:11px}.stat b{display:block;font-size:24px}.stat span{font-size:10px;color:var(--muted);letter-spacing:.08em}
-.passage{min-height:245px;background:#071426;border:1px solid #244363;border-radius:14px;padding:22px;line-height:2.05;font-size:clamp(17px,2.3vw,21px);color:#9cb1c8;outline:none;cursor:text;position:relative;user-select:none;white-space:pre-wrap;overflow-wrap:anywhere}.passage:focus{border-color:#08b9ee;box-shadow:0 0 0 2px #08b9ee22}.passage .done{color:var(--green)}.passage .current{background:#087fae;color:white;border-radius:3px}.passage .wrong{color:var(--red);text-decoration:underline;text-decoration-thickness:2px}.passage .pending{color:#93a9c0}.subrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:13px}.hint{font-size:12px;color:var(--muted)}.status{margin-left:auto;color:var(--muted);font-size:12px}.side{display:grid;gap:16px;align-content:start}.side p{font-size:12px;line-height:1.6;color:var(--muted)}.field{width:100%;padding:11px;border:1px solid #294565;border-radius:9px;background:#071426;color:white;font:inherit;margin:5px 0 10px}.admin{margin-top:18px}.admin[hidden]{display:none}.admin textarea{min-height:180px;resize:vertical}.error{color:#ff9aaa;font-size:12px}.ok{color:#5ce0a8;font-size:12px}.footer{text-align:center;color:#69839f;font-size:11px;margin-top:24px}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#102a4b 0,#071426 55%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:28px 18px 50px}
+.hero{text-align:center;margin:4px 0 25px}
+.brand{font-size:13px;color:#8fb3d8;letter-spacing:.18em;text-transform:uppercase}
+.hero h1{font-size:clamp(27px,5vw,46px);margin:8px 0;background:linear-gradient(90deg,#fff,#0bc6f4);color:transparent;background-clip:text}
+.hero p{color:var(--muted);margin:0}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px}
+.panel{background:linear-gradient(145deg,#102440,#0b1a30);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 15px 45px #0004}
+.panel h2{font-size:17px;margin:0 0 14px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
+.btn,.tab{border:1px solid #294565;background:#142b49;color:#dcecff;border-radius:10px;padding:9px 13px;font:inherit;cursor:pointer}
+.tab.active,.primary{background:linear-gradient(135deg,#00b9ee,#087fe0);border-color:transparent;color:white}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.stat{background:#07182d;border:1px solid #1d3859;border-radius:12px;padding:11px}
+.stat b{display:block;font-size:24px}
+.stat span{font-size:10px;color:var(--muted);letter-spacing:.08em}
+.passage{min-height:245px;background:#071426;border:1px solid #244363;border-radius:14px;padding:22px;line-height:2.05;font-size:clamp(17px,2.3vw,21px);color:#9cb1c8;outline:none;cursor:text;position:relative;user-select:none;white-space:pre-wrap;overflow-wrap:anywhere}
+.passage:focus{border-color:#08b9ee;box-shadow:0 0 0 2px #08b9ee22}
+.passage .done{color:var(--green)}
+.passage .current{background:#087fae;color:white;border-radius:3px;box-shadow:0 0 0 2px #087fae}
+.passage .wrong{color:var(--red);text-decoration:underline;text-decoration-thickness:2px}
+.passage .pending{color:#93a9c0}
+#typingInput{position:fixed;left:0;bottom:0;width:1px;height:1px;padding:0;border:0;opacity:0;font-size:16px;z-index:-1}
+.subrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:13px}
+.hint{font-size:12px;color:var(--muted)}
+.status{margin-left:auto;color:var(--muted);font-size:12px}
+.side{display:grid;gap:16px;align-content:start}
+.side p{font-size:12px;line-height:1.6;color:var(--muted)}
+.field{width:100%;padding:11px;border:1px solid #294565;border-radius:9px;background:#071426;color:white;font:inherit;margin:5px 0 10px}
+.admin{margin-top:18px}
+.admin[hidden]{display:none}
+.admin textarea{min-height:180px;resize:vertical}
+.error{color:#ff9aaa;font-size:12px}
+.ok{color:#5ce0a8;font-size:12px}
+.footer{text-align:center;color:#69839f;font-size:11px;margin-top:24px}
 @media(max-width:760px){.wrap{padding:20px 12px 35px}.layout{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}.panel{padding:14px}.passage{min-height:230px;padding:16px}.status{margin-left:0}}
 @media(max-width:420px){.side{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:9px}.stat b{font-size:21px}}
 </style>
@@ -21,29 +53,30 @@
 <div class="layout">
 <main class="panel">
 <h2>Typing practice</h2>
-<div class="tabs"><button class="tab active" id="englishBtn">English</button><button class="tab" id="hindiBtn">हिंदी</button><button class="tab" id="customBtn">My own text</button></div>
+<div class="tabs"><button class="tab active" id="englishBtn" type="button">English</button><button class="tab" id="hindiBtn" type="button">हिंदी</button><button class="tab" id="customBtn" type="button">My own text</button></div>
 <div class="stats"><div class="stat"><b id="wpm">0</b><span>WPM</span></div><div class="stat"><b id="accuracy">100%</b><span>ACCURACY</span></div><div class="stat"><b id="mistakes">0</b><span>MISTAKES</span></div></div>
-<div id="passage" class="passage" tabindex="0" contenteditable="true" spellcheck="false" role="textbox" aria-label="Typing passage. Tap here and type the displayed text."></div>
-<div class="subrow"><button class="btn primary" id="restartBtn">Start / Restart</button><button class="btn" id="resetBtn">Reset test</button><span class="hint">Tap the passage above and type directly on it. No timer.</span><span class="status" id="status">Ready when you are.</span></div>
+<div id="passage" class="passage" tabindex="0" role="button" aria-label="Typing passage. Tap here to start typing."></div>
+<textarea id="typingInput" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type the displayed passage"></textarea>
+<div class="subrow"><button class="btn primary" id="restartBtn" type="button">Start / Restart</button><button class="btn" id="resetBtn" type="button">Reset test</button><span class="hint">Tap the paragraph above and type. Your text will not be added to the passage.</span><span class="status" id="status">Ready when you are.</span></div>
 <section class="admin panel" id="adminPanel" hidden>
 <h2>Admin panel · Manage shared practice text</h2>
 <div id="signedOut">
 <label class="hint" for="email">Admin email</label><input class="field" id="email" type="email" autocomplete="username" placeholder="Admin email">
 <label class="hint" for="password">Password</label><input class="field" id="password" type="password" autocomplete="current-password" placeholder="Admin password">
-<button class="btn primary" id="loginBtn">Admin login</button> <span class="error" id="loginError"></span>
+<button class="btn primary" id="loginBtn" type="button">Admin login</button> <span class="error" id="loginError"></span>
 </div>
 <div id="signedIn" hidden>
 <div class="ok" id="adminIdentity"></div>
 <label class="hint" for="sharedText">Shared practice text (Hindi or English)</label>
 <textarea class="field" id="sharedText"></textarea>
-<div class="subrow"><button class="btn primary" id="publishBtn">Publish text for everyone</button><button class="btn" id="logoutBtn">Logout</button></div>
+<div class="subrow"><button class="btn primary" id="publishBtn" type="button">Publish text for everyone</button><button class="btn" id="logoutBtn" type="button">Logout</button></div>
 <div class="hint" id="publishStatus"></div>
 </div>
 </section>
 </main>
 <aside class="side">
-<section class="panel"><h2>Practice text</h2><p id="textInfo">Choose English or Hindi. You can also load your own text.</p><label class="hint" for="ownText">Your own text</label><textarea id="ownText" class="field" placeholder="Paste your own Hindi or English paragraph here..."></textarea><button class="btn primary" id="useOwnBtn">Use my text</button><p>For Hindi typing, use a Hindi keyboard (Unicode/phonetic). Your progress is measured as you type.</p></section>
-<section class="panel"><h2>How scoring works</h2><p><b>WPM:</b> approximate words per minute (5 correct characters = 1 word), based on elapsed time. There is no countdown.</p><p><b>Accuracy:</b> correct typed characters ÷ total typed characters.</p><p><b>Mistakes:</b> characters that do not match the passage.</p></section>
+<section class="panel"><h2>Practice text</h2><p id="textInfo">Choose English or Hindi. You can also load your own text.</p><label class="hint" for="ownText">Your own text</label><textarea id="ownText" class="field" placeholder="Paste your own Hindi or English paragraph here..."></textarea><button class="btn primary" id="useOwnBtn" type="button">Use my text</button><p>For Hindi typing, use a Hindi keyboard (Unicode/phonetic). Your progress is measured as you type.</p></section>
+<section class="panel"><h2>How scoring works</h2><p><b>WPM:</b> approximate words per minute (5 correct characters = 1 word), based on elapsed time. There is no countdown.</p><p><b>Accuracy:</b> correctly typed characters ÷ total typed characters.</p><p><b>Mistakes:</b> characters that do not match the passage.</p></section>
 </aside>
 </div>
 <div class="footer">© <span id="year"></span> Khan Bhai Typing Master · Made for practice</div>
@@ -51,7 +84,7 @@
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+import { getFirestore, doc, setDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBL5QvXvJ2b1wOY6BBAISsuY-E4XFkFt_k",
@@ -63,7 +96,7 @@ const firebaseConfig = {
   measurementId: "G-YPHSDR2LBS"
 };
 
-// IMPORTANT: Replace this placeholder with your own Firebase Authentication User UID.
+// Admin access is restricted to this Firebase Authentication UID.
 const ADMIN_UID = "WRe65FpRbfah14qtOpKZ105k50x2";
 
 const app = initializeApp(firebaseConfig);
@@ -75,81 +108,189 @@ const samples = {
  english: "Practice every day to improve your typing speed and accuracy. Keep your fingers relaxed, look at the screen, and focus on typing each character correctly. Consistent practice helps you become faster and more confident.",
  hindi: "नियमित अभ्यास से आपकी टाइपिंग की गति और शुद्धता बेहतर होती है। अपनी उंगलियों को आराम से रखें, स्क्रीन पर ध्यान दें और हर अक्षर सही टाइप करने की कोशिश करें। रोज अभ्यास करने से आत्मविश्वास बढ़ता है।"
 };
-let target = samples.english, typed = "", startedAt = null, mode = "english", sharedText = "";
+
 const $ = id => document.getElementById(id);
 const passage = $("passage");
-function reset(){typed="";startedAt=null;render();metrics();$("status").textContent="Ready when you are."}
-function render(){
- let out="";
- for(let i=0;i<target.length;i++){
-  let cls=i<typed.length?(typed[i]===target[i]?"done":"wrong"):(i===typed.length?"current":"pending");
-  out+=`<span class="${cls}">${escapeHtml(target[i])}</span>`;
- }
- passage.innerHTML=out || '<span class="hint">No text has been published yet.</span>';
-}
-function escapeHtml(s){return s.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;")}
-function metrics(){
- const correct=[...typed].filter((c,i)=>c===target[i]).length;
- const errors=typed.length-correct;
- const mins=startedAt?Math.max((Date.now()-startedAt)/60000,1/60):0;
- $("wpm").textContent=mins?Math.round((correct/5)/mins):0;
- $("accuracy").textContent=(typed.length?Math.round(correct/typed.length*100):100)+"%";
- $("mistakes").textContent=errors;
-}
-function setTarget(text,label){target=text.trim();mode=label;reset();$("textInfo").textContent="Current text: "+label;}
-function handleChar(ch){
- if(!target || typed.length>=target.length)return;
- if(!startedAt)startedAt=Date.now();
- typed+=ch;render();metrics();
- if(typed.length===target.length){$("status").textContent="Text completed!";} else {$("status").textContent="Practice in progress.";}
-}
-passage.addEventListener("keydown",e=>{
- if(e.ctrlKey||e.metaKey||e.altKey)return;
- if(e.key==="Backspace"){e.preventDefault();typed=typed.slice(0,-1);render();metrics();return;}
- if(e.key==="Enter"){e.preventDefault();if(target[typed.length]==="\n")handleChar("\n");return;}
- if(e.key.length===1){e.preventDefault();handleChar(e.key);}
-});
-passage.addEventListener("paste",e=>{e.preventDefault();const s=(e.clipboardData||window.clipboardData).getData("text");for(const c of s)handleChar(c);});
-$("englishBtn").onclick=()=>{setTarget(samples.english,"English");setActive("englishBtn")};
-$("hindiBtn").onclick=()=>{setTarget(samples.hindi,"Hindi");setActive("hindiBtn")};
-$("customBtn").onclick=()=>{$("ownText").focus();$("textInfo").textContent="Paste your own text, then tap Use my text." ;setActive("customBtn")};
-function setActive(id){["englishBtn","hindiBtn","customBtn"].forEach(x=>$(x).classList.toggle("active",x===id))}
-$("useOwnBtn").onclick=()=>{const t=$("ownText").value.trim();if(!t){$("textInfo").textContent="Please paste some text first.";return;}setTarget(t,"Your own text")};
-$("restartBtn").onclick=reset;$("resetBtn").onclick=reset;
-$("year").textContent=new Date().getFullYear();
+const typingInput = $("typingInput");
+const segmenter = typeof Intl !== "undefined" && Intl.Segmenter
+  ? new Intl.Segmenter(undefined, {granularity:"grapheme"}) : null;
+const splitChars = text => segmenter
+  ? Array.from(segmenter.segment(text), item => item.segment)
+  : Array.from(text);
 
-// Public live text: Firestore rules allow anyone to read this one document.
-onSnapshot(sharedRef,snap=>{
- if(snap.exists() && typeof snap.data().text==="string" && snap.data().text.trim()){
-  sharedText=snap.data().text;
-  setTarget(sharedText,"Admin published text");
-  $("textInfo").textContent="Live text published by the admin.";
- }
-},err=>{$("textInfo").textContent="Shared text is not connected yet. Ask admin to check Firestore rules.";console.error(err)});
+let targetText = samples.english;
+let targetChars = splitChars(targetText);
+let typedChars = [];
+let startedAt = null;
+let mode = "english";
+let sharedText = "";
+let composing = false;
 
-// Admin panel is hidden unless explicitly opened with #admin.
-if(location.hash==="#admin")$("adminPanel").hidden=false;
-onAuthStateChanged(auth,user=>{
- const isAdmin=!!user && ADMIN_UID!=="PASTE_YOUR_ADMIN_USER_UID_HERE" && user.uid===ADMIN_UID;
- $("signedOut").hidden=isAdmin;
- $("signedIn").hidden=!isAdmin;
- if(user && !isAdmin)$("loginError").textContent="This account is not configured as the site admin. Check ADMIN_UID in index.html.";
- if(isAdmin){$("adminIdentity").textContent="Signed in as "+user.email;$("sharedText").value=sharedText || target;}
+function escapeHtml(value) {
+  return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;").replaceAll("'","&#39;");
+}
+function render() {
+  if (!targetChars.length) {
+    passage.innerHTML = '<span class="hint">No practice text is available yet.</span>';
+    return;
+  }
+  let output = "";
+  for (let i = 0; i < targetChars.length; i++) {
+    let className = i < typedChars.length
+      ? (typedChars[i] === targetChars[i] ? "done" : "wrong")
+      : (i === typedChars.length ? "current" : "pending");
+    output += `<span class="${className}">${escapeHtml(targetChars[i])}</span>`;
+  }
+  passage.innerHTML = output;
+}
+function updateMetrics() {
+  let correct = 0;
+  for (let i = 0; i < typedChars.length; i++) {
+    if (typedChars[i] === targetChars[i]) correct++;
+  }
+  const errors = typedChars.length - correct;
+  const minutes = startedAt ? Math.max((Date.now() - startedAt) / 60000, 1 / 60) : 0;
+  $("wpm").textContent = minutes ? Math.round((correct / 5) / minutes) : 0;
+  $("accuracy").textContent = (typedChars.length ? Math.round(correct / typedChars.length * 100) : 100) + "%";
+  $("mistakes").textContent = errors;
+}
+function resetTest(keepFocus = false) {
+  typedChars = [];
+  startedAt = null;
+  typingInput.value = "";
+  render();
+  updateMetrics();
+  $("status").textContent = "Ready when you are.";
+  if (keepFocus) focusTyping();
+}
+function setTarget(text, label) {
+  targetText = text.trim();
+  targetChars = splitChars(targetText);
+  mode = label;
+  resetTest(false);
+  $("textInfo").textContent = "Current text: " + label;
+}
+function focusTyping() {
+  typingInput.value = typedChars.join("");
+  try { typingInput.setSelectionRange(typingInput.value.length, typingInput.value.length); } catch {}
+  typingInput.focus({preventScroll:true});
+  $("status").textContent = typedChars.length ? "Practice in progress." : "Start typing the passage.";
+}
+function syncTypedValue() {
+  const newChars = splitChars(typingInput.value);
+  // Typing always proceeds from left to right; ignore cursor edits in the hidden input.
+  typedChars = newChars.slice(0, targetChars.length);
+  typingInput.value = typedChars.join("");
+  try { typingInput.setSelectionRange(typingInput.value.length, typingInput.value.length); } catch {}
+  if (typedChars.length && !startedAt) startedAt = Date.now();
+  render();
+  updateMetrics();
+  if (typedChars.length >= targetChars.length) {
+    $("status").textContent = "Text completed!";
+    typingInput.blur();
+  } else if (typedChars.length) {
+    $("status").textContent = "Practice in progress.";
+  } else {
+    $("status").textContent = "Ready when you are.";
+  }
+}
+
+passage.addEventListener("click", focusTyping);
+passage.addEventListener("keydown", event => {
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    focusTyping();
+  }
 });
-$("loginBtn").onclick=async()=>{
- $("loginError").textContent="";
- try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);}
- catch(e){$("loginError").textContent=e.message;}
+typingInput.addEventListener("compositionstart", () => { composing = true; });
+typingInput.addEventListener("compositionend", () => {
+  composing = false;
+  syncTypedValue();
+});
+typingInput.addEventListener("input", event => {
+  if (composing || event.isComposing) return;
+  syncTypedValue();
+});
+typingInput.addEventListener("keydown", event => {
+  if (event.key === "Enter" && targetChars[typedChars.length] !== "\n") event.preventDefault();
+});
+
+$("englishBtn").onclick = () => { setTarget(samples.english, "English"); setActive("englishBtn"); };
+$("hindiBtn").onclick = () => { setTarget(samples.hindi, "Hindi"); setActive("hindiBtn"); };
+$("customBtn").onclick = () => {
+  $("ownText").focus();
+  $("textInfo").textContent = "Paste your own text, then tap Use my text.";
+  setActive("customBtn");
 };
-$("logoutBtn").onclick=()=>signOut(auth);
-$("publishBtn").onclick=async()=>{
- const text=$("sharedText").value.trim();
- if(!text){$("publishStatus").textContent="Enter some text first.";return;}
- if(!auth.currentUser || auth.currentUser.uid!==ADMIN_UID){$("publishStatus").textContent="Admin permission not verified.";return;}
- $("publishStatus").textContent="Publishing…";
- try{await setDoc(sharedRef,{text,updatedAt:serverTimestamp()});$("publishStatus").textContent="Published! All visitors will receive this text."; }
- catch(e){$("publishStatus").textContent="Could not publish: "+e.message;}
+function setActive(id) {
+  ["englishBtn","hindiBtn","customBtn"].forEach(buttonId =>
+    $(buttonId).classList.toggle("active", buttonId === id));
+}
+$("useOwnBtn").onclick = () => {
+  const text = $("ownText").value.trim();
+  if (!text) { $("textInfo").textContent = "Please paste some text first."; return; }
+  setTarget(text, "Your own text");
+  setActive("customBtn");
 };
+$("restartBtn").onclick = () => resetTest(true);
+$("resetBtn").onclick = () => resetTest(true);
+$("year").textContent = new Date().getFullYear();
+
+// Public live text: everyone can read the active document; only the configured admin can publish.
+onSnapshot(sharedRef, snapshot => {
+  if (snapshot.exists() && typeof snapshot.data().text === "string" && snapshot.data().text.trim()) {
+    sharedText = snapshot.data().text;
+    setTarget(sharedText, "Admin published text");
+    $("textInfo").textContent = "Live text published by the admin.";
+  }
+}, error => {
+  $("textInfo").textContent = "Shared text is not connected. Please check Firestore rules.";
+  console.error(error);
+});
+
+// Open the admin panel by adding #admin to the website URL.
+if (location.hash === "#admin") $("adminPanel").hidden = false;
+
+onAuthStateChanged(auth, user => {
+  const isAdmin = !!user && user.uid === ADMIN_UID;
+  $("signedOut").hidden = isAdmin;
+  $("signedIn").hidden = !isAdmin;
+  if (user && !isAdmin) {
+    $("loginError").textContent = "This account is not configured as the site admin.";
+  }
+  if (isAdmin) {
+    $("adminIdentity").textContent = "Signed in as " + (user.email || "admin");
+    $("sharedText").value = sharedText || targetText;
+  }
+});
+$("loginBtn").onclick = async () => {
+  $("loginError").textContent = "";
+  try {
+    await signInWithEmailAndPassword(auth, $("email").value.trim(), $("password").value);
+  } catch (error) {
+    $("loginError").textContent = error.message;
+  }
+};
+$("logoutBtn").onclick = () => signOut(auth);
+$("publishBtn").onclick = async () => {
+  const text = $("sharedText").value.trim();
+  if (!text) { $("publishStatus").textContent = "Enter some text first."; return; }
+  if (!auth.currentUser || auth.currentUser.uid !== ADMIN_UID) {
+    $("publishStatus").textContent = "Admin permission not verified.";
+    return;
+  }
+  $("publishStatus").textContent = "Publishing…";
+  try {
+    await setDoc(sharedRef, {text, updatedAt:serverTimestamp()});
+    $("publishStatus").textContent = "Published! All visitors will receive this text.";
+  } catch (error) {
+    $("publishStatus").textContent = "Could not publish: " + error.message;
+  }
+};
+
+render();
+updateMetrics();
 </script>
 </body>
 </html>
