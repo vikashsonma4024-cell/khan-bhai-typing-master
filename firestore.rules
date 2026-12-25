@@ -1,21 +1,23 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Everyone can read the active typing passage.
     match /typingContent/active {
+      // Students can read the currently published English and Hindi passages.
       allow read: if true;
 
-      // Only this Firebase Authentication user can add or edit the shared text.
+      // Only the admin account can create or update the shared passages.
       allow create, update: if request.auth != null
         && request.auth.uid == "WRe65FpRbfah14qtOpKZ105k50x2"
-        && request.resource.data.keys().hasOnly(["text", "updatedAt"])
-        && request.resource.data.text is string
-        && request.resource.data.text.size() > 0
-        && request.resource.data.text.size() <= 20000;
+        && request.resource.data.keys().hasOnly(["english", "hindi", "updatedAt"])
+        && request.resource.data.english is string
+        && request.resource.data.hindi is string
+        && request.resource.data.english.size() > 0
+        && request.resource.data.hindi.size() > 0
+        && request.resource.data.english.size() <= 20000
+        && request.resource.data.hindi.size() <= 20000;
 
-      // Only the same admin can delete the shared passage.
-      allow delete: if request.auth != null
-        && request.auth.uid == "WRe65FpRbfah14qtOpKZ105k50x2";
+      // No one can delete the published document.
+      allow delete: if false;
     }
   }
 }
